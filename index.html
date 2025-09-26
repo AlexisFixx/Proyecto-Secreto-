@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Quieres ser mi novia?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #ffe6eb, #ffcdd2);
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      color: #d81b60;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #yesBtn {
+      background-color: #f06292;
+      color: #fff;
+    }
+    #yesBtn:hover {
+      background-color: #ec407a;
+    }
+    #noBtn {
+      background-color: #e0e0e0;
+      color: #000;
+      position: relative;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #880e4f;
+      display: none;
+    }
+    .heart {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+    .decor {
+      position: absolute;
+      width: 120px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .decor-top-left { top: 20px; left: 20px; }
+    .decor-top-right { top: 20px; right: 20px; }
+    .decor-bottom-left { bottom: 20px; left: 20px; }
+    .decor-bottom-right { bottom: 20px; right: 20px; }
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      button { font-size: 1rem; padding: 10px 20px; }
+      .decor { width: 80px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <h1>¿Quieres ser mi novia? 💕</h1>
+  <div class="buttons">
+    <button id="yesBtn">Sí ❤️</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+  <div class="message" id="message"></div>
+
+  <!-- Decoraciones -->
+  <img src="images/hello-kitty.png" class="decor decor-top-left" alt="Hello Kitty">
+  <img src="images/spiderman.png" class="decor decor-top-right" alt="Spiderman">
+  <img src="images/gatitos1.png" class="decor decor-bottom-left" alt="Gatitos enamorados">
+  <img src="images/gatitos2.png" class="decor decor-bottom-right" alt="Gatitos enamorados">
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    const insistMessages = [
+      "¿Segur@? 😢",
+      "Vamos, di que sí ❤️",
+      "No me rompas el corazón 💔",
+      "Ya di que síiii 😍"
+    ];
+    let count = 0;
+
+    yesBtn.addEventListener("click", () => {
+      message.textContent = "¡Sabía que dirías que sí! ❤️💕";
+      message.style.display = "block";
+      startHearts();
+    });
+
+    noBtn.addEventListener("click", () => {
+      if (count < insistMessages.length) {
+        message.textContent = insistMessages[count];
+        message.style.display = "block";
+        count++;
+      } else {
+        noBtn.style.position = "absolute";
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+
+    function startHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>
